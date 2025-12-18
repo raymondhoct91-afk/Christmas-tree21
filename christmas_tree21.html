@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖誕快樂！聖誕平安！</title>
+<style>
+body { background: #001133; margin: 0; height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.name-input-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,17,51,0.98); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5 5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffcc00' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+.name-input-title { color: #ffcc00; font-size: 24px; font-family: "Microsoft JhengHei", Arial; margin-bottom: 30px; text-align: center; padding: 0 20px; text-shadow: 0 0 8px rgba(255,204,0,0.6); }
+#nameInput { padding: 14px 20px; font-size: 20px; width: 280px; border: 3px solid #ffcc00; border-radius: 8px; background: #001133; color: #fff; text-align: center; box-shadow: 0 0 12px rgba(255,204,0,0.4); }
+#submitName { margin-top: 25px; padding: 14px 30px; font-size: 20px; background: #ffcc00; color: #001133; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 0 #cc9900, 0 0 15px rgba(255,204,0,0.5); transition: transform 0.2s; }
+#submitName:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cc9900, 0 0 20px rgba(255,204,0,0.6); }
+canvas { max-width: 100vw; max-height: 100vh; image-rendering: pixelated; }
+.action-btn { position: fixed; padding: 12px 24px; font-size: 18px; font-family: "Microsoft JhengHei", Arial; background: #ffcc00; color: #001133; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 0 #cc9900, 0 0 10px rgba(255,204,0,0.5); transition: transform 0.2s; z-index: 10; }
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cc9900, 0 0 15px rgba(255,204,0,0.6); }
+#bibleBtn { left: 50px; bottom: 50px; }
+#giftBtn { right: 50px; bottom: 50px; }
+#musicBtn { right: 50px; bottom: 120px; }
+/* 新增水印方框樣式 */
+.watermark-box {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    font-size: 8px;
+    font-family: "Microsoft JhengHei", Arial;
+    background: rgba(255, 204, 0, 0.1); /* 半透明金色背景 */
+    color: #ffcc00;
+    border: 2px solid rgba(255, 204, 0, 0.1);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+    z-index: 10;
+    backdrop-filter: blur(2px); /* 背景模糊效果 */
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.watermark-box:hover {
+    opacity: 0.3;
+    background: rgba(255, 204, 0, 0.3);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+    transform: translateX(-50%) translateY(-2px);
+}
+        /* 音樂播放器容器 */
+        .music-player-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .music-player {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 300px;
+        }
+        
+        .music-player h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .music-player p {
+            color: #666;
+            margin: 10px 0;
+        }
+        
+        .play-button-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .external-link {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .external-link:hover {
+            background: #1976D2;
+        }
+        
+        .note {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .close-button {
+            background: #f44336;
+            margin-top: 15px;
+        }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,17,51,0.8); display: none; justify-content: center; align-items: center; z-index: 50; }
+.modal-content { background: #001a4d; border: 3px solid #ffcc00; border-radius: 12px; padding: 45px; width: 90%; max-width: 750px; text-align: center; box-shadow: 0 0 20px rgba(255,204,0,0.5); position: relative; }
+.result-text { color: #fff; font-size: 18px; margin: 20px 0; min-height: 240px; font-family: "Microsoft JhengHei", Arial; line-height: 1.8; white-space: pre-line; padding: 10px; }
+.close-btn { padding: 10px 20px; font-size: 16px; background: #ff6600; color: #fff; border: none; border-radius: 6px; cursor: pointer; position: absolute; bottom: 20px; right: 20px; }
+.close-btn:hover { background: #ff4500; }
+</style>
+</head>
+<body>
+<div class="name-input-container" id="nameContainer">
+  <div class="name-input-title">聖誕將臨，您的好友送您一棵聖誕樹、聖誕禮物和祝褔，請您输入姓名簽收</div>
+  <input type="text" id="nameInput" placeholder="請輸入您的姓名">
+  <button id="submitName">簽收聖誕樹</button>
+</div>
+<canvas id="tree"></canvas>
+<!-- 新增水印方框 -->
+<div class="watermark-box" id="watermarkBox">Raymond 工作室</div>
+<button class="action-btn" id="bibleBtn">祝福語</button>
+<button class="action-btn" id="giftBtn">聖誕禮物</button>
+<button class="action-btn" id="musicBtn">播放音樂</button>
+
+<div class="modal" id="blessingModal">
+  <div class="modal-content">
+    <div class="result-text" id="blessingResult"></div>
+    <button class="close-btn" id="closeBlessingModal">關閉</button>
+  </div>
+</div>
+
+<div class="modal" id="giftModal">
+  <div class="modal-content">
+    <div class="result-text" id="giftResult"></div>
+    <button class="close-btn" id="closeGiftModal">關閉</button>
+  </div>
+</div>
+<!-- 音樂播放器彈窗 -->
+<div class="music-player-container" id="musicPlayerContainer">
+  <div class="music-player">
+    <h3>🎵 播放聖誕音樂</h3>
+    <p>點擊下方大按鈕播放聖誕音樂</p>
+    <button class="play-button-large" id="playButtonLarge">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </button>
+    <p class="note">如果音樂無法播放，請點擊下方鏈接</p>
+    <a href="https://www.melodyloops.com/tracks/christmas-silent-night/?on=sugg" target="_blank"
+      class="external-link">打開音樂網頁</a>
+    <button class="close-button" id="closeMusicPlayer">關閉</button>
+  </div>
+</div>
+
+<!-- 本地音樂備用方案 -->
+<audio id="jingleBells" loop>
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  let userName = "";
+  const nameContainer = document.getElementById('nameContainer');
+  const nameInput = document.getElementById('nameInput');
+  const submitName = document.getElementById('submitName');
+
+  // 2句聖經祝福語（精選经典）
+  const blessings = [
+    "民數記 6:24-26 - 「願上主祝福你，保護你；願上主的光輝照耀你，仁慈待你；願上主轉面垂顧你，賜你平安。」",
+    "約翰福音 14:27 - 「我把平安留給你們，我將我的平安賜給你們；我所賜的，不像世界所賜的。你們心裡不要煩亂，也不要膽怯。」"
+  ];
+
+  // 2種聖誕禮物（精選有趣且有溫度的内容）
+  const gifts = [
+    "禮物編號001: 一縷陽光\n送您一縷陽光，即便在烏雲密佈下，也提醒您晴空依舊在。",
+    "禮物編號002: 熊貓的聖誕願望\n海洋公園里，熊貓看着它自己的黑白照片，許下一個聖誕願望: 「我想拍一張彩色照片」。您愿意伸出援手，幫助熊貓實現願望嗎？"
+  ];
+
+  // 弹窗元素
+  const blessingModal = document.getElementById('blessingModal');
+  const giftModal = document.getElementById('giftModal');
+  const bibleBtn = document.getElementById('bibleBtn');
+  const giftBtn = document.getElementById('giftBtn');
+  const blessingResult = document.getElementById('blessingResult');
+  const giftResult = document.getElementById('giftResult');
+  const closeBlessingModal = document.getElementById('closeBlessingModal');
+  const closeGiftModal = document.getElementById('closeGiftModal');
+
+  // 姓名提交事件
+  submitName.addEventListener('click', () => {
+    userName = nameInput.value.trim();
+    userName ? (nameContainer.style.display = 'none', initChristmasTree()) : alert("請輸入您的姓名哦~");
+  });
+
+  // 回车提交姓名
+  nameInput.addEventListener('keydown', (e) => e.key === 'Enter' && submitName.click());
+
+  // 弹窗逻辑
+  bibleBtn.addEventListener('click', () => {
+    blessingResult.textContent = blessings[Math.floor(Math.random() * 2)];
+    blessingModal.style.display = 'flex';
+  });
+  giftBtn.addEventListener('click', () => {
+    giftResult.textContent = gifts[Math.floor(Math.random() * 2)];
+    giftModal.style.display = 'flex';
+  });
+  closeBlessingModal.addEventListener('click', () => blessingModal.style.display = 'none');
+  closeGiftModal.addEventListener('click', () => giftModal.style.display = 'none');
+  window.addEventListener('click', (e) => {
+    e.target === blessingModal && (blessingModal.style.display = 'none');
+    e.target === giftModal && (giftModal.style.display = 'none');
+  });
+
+
+  // 音樂播放相關函數
+  function showMusicPlayer() {
+    document.getElementById('musicPlayerContainer').style.display = 'flex';
+  }
+
+  function hideMusicPlayer() {
+    document.getElementById('musicPlayerContainer').style.display = 'none';
+  }
+
+  function playLocalMusic() {
+    const audio = document.getElementById('jingleBells');
+    audio.play().catch(e => {
+      console.log("本地音訊播放被阻止:", e);
+      // 如果本地音樂播放失敗，打開外部鏈接
+      window.open('https://www.melodyloops.com/tracks/christmas-silent-night/?on=sugg', '_blank');
+    });
+    hideMusicPlayer();
+    document.getElementById('musicBtn').textContent = '停止音樂';
+  }
+
+  function stopLocalMusic() {
+    const audio = document.getElementById('jingleBells');
+    audio.pause();
+    audio.currentTime = 0;
+    document.getElementById('musicBtn').textContent = '播放音樂';
+  }   
+// 控制音樂按鈕事件
+  document.getElementById('musicBtn').addEventListener('click', function () {
+    if (this.textContent === '播放音樂') {
+      showMusicPlayer();
+    } else {
+      stopLocalMusic();
+    }
+  }); 
+
+  // 音樂播放器按鈕事件
+  document.getElementById('playButtonLarge').addEventListener('click', playLocalMusic);
+
+  document.getElementById('closeMusicPlayer').addEventListener('click', hideMusicPlayer);
+
+  // 防止音訊自動播放問題
+  document.addEventListener('touchstart', function () {
+    const audio = document.getElementById('jingleBells');
+    if (audio.paused) {
+      audio.play().catch(e => console.log("音訊播放被瀏覽器阻止:", e));
+      audio.pause();
+    }
+  }, { once: true });  
+
+  // 聖誕樹核心绘制逻辑
+  function initChristmasTree() {
+    const colors = ["#ff0000", "#ffcc00", "#00ff00", "#00ffff", "#ff00ff", "#ffff00", "#ff6600", "#ff99cc"];
+    const lightColorCycle = ["#ff0000", "#ffcc00", "#0000ff", "#00ff00"];
+    const pineColors = ["#003300", "#004d00", "#006600"];
+    const brightBellColors = ["#FFD700", "#FF0000", "#FF69B4", "#FF4500", "#FFFF00", "#FF1493"];
+    const ribbonColors = ["#ff0000", "#ffcc00", "#00ff00", "#00ffff", "#ff00ff", "#ffff00", "#ff6600", "#ff99cc", "#9933ff", "#87ceeb", "#ffc0cb", "#006400", "#8B4513", "#FFD700", "#FF69B4"];
+    
+    let giftStates = [], bells = [], snowflakes = [], ribbons = [], underTreeGifts = [], baubles = [], starOrnaments = [], fairyLights = [], pineNeedles = [];
+    let giftIsActive = true, cycleSwitchTime = Date.now();
+    const ACTIVE_TIME = 10000, INACTIVE_TIME = 30000;
+    let treeTopStarAlpha = 1, treeTopStarAlphaSpeed = 0.05, treeTopY;
+
+    const canvas = document.getElementById('tree');
+    const ctx = canvas.getContext('2d');
+    canvas.width = Math.min(800*0.8, window.innerWidth * 0.9);
+    canvas.height = Math.min(900*0.8, window.innerHeight * 0.9);
+    const centerX = canvas.width / 2, titleY = canvas.height * 0.15;
+
+    // 初始化函数
+    function initAll() {
+      initGiftStates(); initBells(); createSnowflakes(); initRibbons();
+      initBaubles(); initStarOrnaments(); initFairyLights(); initPineNeedles();
+      initUnderTreeGifts(); initNewAngel(); animate();
+    }
+
+    // 1. 初始化礼物状态
+    function initGiftStates() {
+      for (let level = 0; level < 5; level++) {
+        const levelGifts = [];
+        for (let i = 0; i < 15; i++) {
+          levelGifts.push({
+            xOffset: (Math.random() - 0.5) * 2, yOffset: (Math.random() - 0.5) * 2,
+            alpha: Math.random() * 0.2 + 0.8, size: Math.random() * 8 + 8,
+            rotate: 0, initX: (Math.random() - 0.5) * 2, initY: (Math.random() - 0.5) * 2
+          });
+        }
+        giftStates.push(levelGifts);
+      }
+    }
+
+    // 2. 初始化铃铛
+    function initBells() {
+      const levels = [
+        {y: canvas.height * 0.42, range: canvas.width * 0.15, size: 12},
+        {y: canvas.height * 0.52, range: canvas.width * 0.2, size: 14},
+        {y: canvas.height * 0.62, range: canvas.width * 0.25, size: 16},
+        {y: canvas.height * 0.72, range: canvas.width * 0.3, size: 18},
+        {y: canvas.height * 0.82, range: canvas.width * 0.35, size: 20}
+      ];
+      levels.forEach(level => {
+        for (let i = 0; i < 2; i++) {
+          const randomX = centerX + (Math.random() - 0.5) * level.range * 1.2;
+          const color = brightBellColors[Math.floor(Math.random() * brightBellColors.length)];
+          const bellSize = (level.size + Math.random() * 3) * 0.7;
+          bells.push({
+            x: randomX, y: level.y, size: bellSize,
+            swingAngle: 0, swingSpeed: 0.1 + Math.random() * 0.05,
+            swingDirection: Math.random() > 0.5 ? 1 : -1,
+            alpha: 1, alphaSpeed: (Math.random() - 0.5) * 0.05,
+            alphaMin: 0.4, alphaMax: 1, color,
+            xSpeed: (Math.random() - 0.5) * 0.3, xRange: level.range * 0.3
+          });
+        }
+      });
+    }
+
+    // 3. 初始化雪花
+    function createSnowflakes() {
+      for (let i = 0; i < 100; i++) {
+        snowflakes.push({
+          x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+          radius: Math.random() * 2 + 1, speedY: Math.random() * 2 + 1,
+          speedX: Math.random() * 1 - 0.5, alpha: Math.random() * 0.5 + 0.5
+        });
+      }
+    }
+
+    // 4. 初始化丝带
+    function initRibbons() {
+      const levels = [
+        {y: canvas.height * 0.35, range: canvas.width * 0.2},
+        {y: canvas.height * 0.45, range: canvas.width * 0.25},
+        {y: canvas.height * 0.55, range: canvas.width * 0.3},
+        {y: canvas.height * 0.65, range: canvas.width * 0.35},
+        {y: canvas.height * 0.75, range: canvas.width * 0.4}
+      ];
+      for (let i = 0; i < 15; i++) {
+        const level = levels[Math.floor(Math.random() * levels.length)];
+        const x = centerX + (Math.random() - 0.5) * level.range;
+        ribbons.push({
+          x, y: level.y, length: Math.random() * 30 + 20,
+          angle: Math.random() * Math.PI / 4 - Math.PI / 8,
+          swingSpeed: Math.random() * 0.02 + 0.01,
+          swingDirection: Math.random() > 0.5 ? 1 : -1,
+          alpha: Math.random() * 0.3 + 0.7, color: ribbonColors[i]
+        });
+      }
+    }
+
+    // 5. 初始化彩球
+    function initBaubles() {
+      const levels = [
+        {y: canvas.height * 0.42, range: canvas.width * 0.15, size: 15},
+        {y: canvas.height * 0.52, range: canvas.width * 0.2, size: 18},
+        {y: canvas.height * 0.62, range: canvas.width * 0.25, size: 20},
+        {y: canvas.height * 0.72, range: canvas.width * 0.3, size: 22},
+        {y: canvas.height * 0.82, range: canvas.width * 0.35, size: 25}
+      ];
+      levels.forEach(level => {
+        for (let i = 0; i < 4; i++) {
+          const x = centerX + (Math.random() - 0.5) * level.range;
+          const color = Math.random() > 0.5 ? "#ff0000" : "#ffcc00";
+          baubles.push({
+            x, y: level.y, size: (level.size + Math.random() * 5) / 2, color,
+            highlightX: Math.random() * 0.3 + 0.1, highlightY: Math.random() * 0.3 + 0.1,
+            highlightSize: Math.random() * 0.2 + 0.1, rotate: 0,
+            rotateSpeed: (Math.random() - 0.5) * 0.01,
+            alpha: 1, alphaSpeed: (Math.random() - 0.5) * 0.1,
+            alphaMin: 0.1, alphaMax: 1
+          });
+        }
+      });
+    }
+
+    // 6. 初始化星星挂饰
+    function initStarOrnaments() {
+      const levels = [
+        {y: canvas.height * 0.40, range: canvas.width * 0.15, size: 10},
+        {y: canvas.height * 0.50, range: canvas.width * 0.2, size: 12},
+        {y: canvas.height * 0.60, range: canvas.width * 0.25, size: 14},
+        {y: canvas.height * 0.70, range: canvas.width * 0.3, size: 16},
+        {y: canvas.height * 0.80, range: canvas.width * 0.35, size: 18}
+      ];
+      levels.forEach(level => {
+        for (let i = 0; i < 2; i++) {
+          const x = centerX + (Math.random() - 0.5) * level.range;
+          const ratio = Math.random();
+          const starColor = ratio < 0.5 ? "#ffcc00" : ratio < 0.75 ? "#ff0000" : "#0000ff";
+          starOrnaments.push({
+            x, y: level.y, size: level.size + Math.random() * 3, color: starColor,
+            rotate: 0, rotateSpeed: Math.random() * 0.02 + 0.01,
+            alpha: 1, alphaSpeed: (Math.random() - 0.5) * 0.12,
+            alphaMin: 0.05, alphaMax: 1
+          });
+        }
+      });
+    }
+
+    // 7. 初始化螺旋灯带
+    function initFairyLights() {
+      const totalPoints = 112;
+      const startY = canvas.height * 0.35 * 0.8;
+      const endY = canvas.height * 0.92 * 0.8;
+      const yStep = (endY - startY) / totalPoints;
+      let angle = 0, angleStep = Math.PI * 0.1;
+      const maxRadius = canvas.width * 0.25;
+
+      for (let i = 0; i < totalPoints; i++) {
+        const y = startY + i * yStep;
+        const radius = maxRadius * (y - startY) / (endY - startY);
+        const x = centerX + Math.cos(angle) * radius;
+        angle += angleStep;
+        fairyLights.push({
+          x, y, size: Math.random() * 3 + 2,
+          color: lightColorCycle[i % lightColorCycle.length],
+          time: Math.random() * Math.PI * 2,
+          flashSpeed: Math.random() * 0.04 + 0.03,
+          alpha: 1, alphaSpeed: (Math.random() - 0.5) * 0.05
+        });
+      }
+    }
+
+    // 8. 初始化松针
+    function initPineNeedles() {
+      const levels = [
+        {y: canvas.height * 0.39, w: canvas.width * 0.3, h: canvas.height * 0.11},
+        {y: canvas.height * 0.49, w: canvas.width * 0.375, h: canvas.height * 0.12},
+        {y: canvas.height * 0.59, w: canvas.width * 0.45, h: canvas.height * 0.12},
+        {y: canvas.height * 0.69, w: canvas.width * 0.525, h: canvas.height * 0.11},
+        {y: canvas.height * 0.78, w: canvas.width * 0.6, h: canvas.height * 0.1}
+      ];
+      treeTopY = levels[0].y - levels[0].h;
+      
+      levels.forEach(level => {
+        // 底部松针
+        for (let i = 0; i < 4860; i++) {
+          const x = centerX + (Math.random() - 0.5) * level.w;
+          const color = pineColors[Math.floor(Math.random() * pineColors.length)];
+          const angle = Math.random() * Math.PI / 2 + Math.PI / 3;
+          pineNeedles.push({x, y: level.y, length: Math.random() * 8 + 5, angle, color});
+        }
+        // 表面松针
+        for (let i = 0; i < 6075; i++) {
+          const randomY = (level.y - level.h) + Math.random() * level.h;
+          const ratio = (randomY - (level.y - level.h)) / level.h;
+          const currentW = level.w * ratio;
+          const randomX = centerX + (Math.random() - 0.5) * (currentW * 1.1);
+          const dx = randomX - centerX, dy = randomY - (level.y - level.h);
+          const baseAngle = Math.atan2(dy, dx) + Math.PI / 2;
+          const angle = baseAngle + (Math.random() - 0.5) * Math.PI / 3;
+          const color = pineColors[Math.floor(Math.random() * pineColors.length)];
+          pineNeedles.push({x: randomX, y: randomY, length: Math.random() * 6 + 3, angle, color});
+        }
+      });
+    }
+
+    // 9. 初始化3D礼物盒
+    function initUnderTreeGifts() {
+      const giftColors = ["#ff0000", "#00ff00", "#ffcc00", "#ffffff"];
+      const ribbonColors = ["#ffffff", "#ffcc00", "#ff0000", "#00ff00"];
+      // 底层礼物盒
+      for (let i = 0; i < 8; i++) {
+        underTreeGifts.push({
+          x: centerX + (Math.random() - 0.5) * 300*0.8, //調尺寸為80%
+          y: canvas.height - (Math.random() * 20 *0.8 + 20*0.8) - (Math.random() * 15*0.8 + 15*0.8),//調尺寸為80%
+          depth: Math.random() * 15*0.8 + 15*0.8,//調尺寸為80%
+          width: Math.random() * 30*0.8 + 30*0.8,//調尺寸為80%
+          height: Math.random() * 20*0.8 + 20*0.8,//調尺寸為80%
+          color: giftColors[Math.floor(Math.random() * giftColors.length)],
+          ribbonColor: ribbonColors[Math.floor(Math.random() * ribbonColors.length)],
+          layer: 0
+        });
+      }
+      // 上层礼物盒
+      for (let i = 0; i < 4; i++) {
+        underTreeGifts.push({
+          x: centerX + (Math.random() - 0.5) * 200*0.8,//調尺寸為80%
+          y: canvas.height - (Math.random() * 15*0.8 + 15*0.8) - 30*0.8 - Math.random() * 10*0.8,//調尺寸為80%
+          depth: Math.random() * 10*0.8 + 10*0.8,//調尺寸為80%
+          width: Math.random() * 20*0.8 + 20*0.8,//調尺寸為80%
+          height: Math.random() * 15*0.8 + 15*0.8,//調尺寸為80%
+          color: giftColors[Math.floor(Math.random() * giftColors.length)],
+          ribbonColor: ribbonColors[Math.floor(Math.random() * ribbonColors.length)],
+          layer: 1
+        });
+      }
+    }
+
+   // 10. 初始化新小天使（从您提供的代码中整合）
+    function initNewAngel() {
+      // 新小天使相关配置和变量
+      newAngelConfig = {
+        baseX: canvas.width * 0.15,
+        baseY: canvas.height * 0.35,
+        scale: 0.25,
+        opacity: 1,
+        // 动画参数
+        rotationAngle: 0,
+        floatX: 0,
+        floatY: 0,
+        floatAmplitude: 8,
+        floatSpeed: 0.00001,
+        swingSpeed: 0.0001,
+        footSwingAmplitude: 10,
+        handSwingAmplitude: 8,
+        wingSwingAmplitude: 12,
+        wingPhaseOffset: 0,
+        rotateAmplitude: Math.PI / 4,
+        rotatePhaseOffset: 0
+      };
+    }
+
+    // 辅助函数：颜色调整
+    function lightenColor(color, percent) {
+      const num = parseInt(color.replace("#", ""), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = (num >> 16) + amt;
+      const G = (num >> 8 & 0x00FF) + amt;
+      const B = (num & 0x0000FF) + amt;
+      return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 + (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 + (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+    }
+
+    function darkenColor(color, percent) {
+      const num = parseInt(color.replace("#", ""), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = (num >> 16) - amt;
+      const G = (num >> 8 & 0x00FF) - amt;
+      const B = (num & 0x0000FF) - amt;
+      return "#" + (0x1000000 + (R > 0 ? R : 0) * 0x10000 + (G > 0 ? G : 0) * 0x100 + (B > 0 ? B : 0)).toString(16).slice(1);
+    }
+
+    // 绘制五角星
+    function drawFivePointedStar(ctx, x, y, radius, color, alpha = 1) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const angle = i * Math.PI / 5;
+        const currentRadius = i % 2 === 0 ? radius : radius * 0.45;
+        const px = x + currentRadius * Math.cos(angle - Math.PI / 2);
+        const py = y + currentRadius * Math.sin(angle - Math.PI / 2);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // 绘制铃铛
+    function drawBell(bell) {
+      bell.alpha += bell.alphaSpeed;
+      if (bell.alpha < bell.alphaMin || bell.alpha > bell.alphaMax) bell.alphaSpeed *= -1;
+      bell.swingAngle += bell.swingSpeed * bell.swingDirection;
+      if (Math.abs(bell.swingAngle) > 8) bell.swingDirection *= -1;
+      bell.x += bell.xSpeed;
+      const leftLimit = centerX - bell.xRange;
+      const rightLimit = centerX + bell.xRange;
+      if (bell.x < leftLimit || bell.x > rightLimit) bell.xSpeed *= -1;
+
+      ctx.save();
+      ctx.translate(bell.x, bell.y);
+      ctx.rotate(bell.swingAngle * Math.PI / 180);
+      ctx.globalAlpha = bell.alpha;
+      ctx.fillStyle = bell.color;
+      ctx.beginPath(); ctx.arc(0, 0, bell.size, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = darkenColor(bell.color, 20);
+      ctx.beginPath(); ctx.arc(0, -bell.size - 3, bell.size * 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ff0000";
+      ctx.beginPath(); ctx.arc(0, bell.size + 5, bell.size * 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0, 0, bell.size * 0.7, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 绘制礼物
+    function drawGift(x, y, state) {
+      const now = Date.now();
+      if (giftIsActive) {
+        if (now - cycleSwitchTime > ACTIVE_TIME) {
+          giftIsActive = false;
+          cycleSwitchTime = now;
+          state.xOffset = state.initX;
+          state.yOffset = state.initY;
+        }
+      } else if (now - cycleSwitchTime > INACTIVE_TIME) {
+        giftIsActive = true;
+        cycleSwitchTime = now;
+      }
+
+      if (giftIsActive) {
+        state.rotate += 0.00314;
+        state.xOffset += (Math.random() - 0.5) * 0.02;
+        state.yOffset += (Math.random() - 0.5) * 0.02;
+        state.xOffset = Math.max(-5, Math.min(5, state.xOffset));
+        state.yOffset = Math.max(-5, Math.min(5, state.yOffset));
+      }
+
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      ctx.save();
+      ctx.translate(x + state.xOffset, y + state.yOffset);
+      ctx.rotate(state.rotate);
+      ctx.globalAlpha = state.alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(-state.size / 2, -state.size / 2, state.size, state.size);
+      ctx.fillStyle = color === "#ffcc00" ? "#ffffff" : "#ffcc00";
+      ctx.fillRect(-state.size / 2, -2.5, state.size, 5);
+      ctx.fillRect(-2.5, -state.size / 2, 5, state.size);
+      ctx.restore();
+    }
+
+    // 绘制雪花
+    function drawHexagonSnow(ctx, snow) {
+      ctx.globalAlpha = snow.alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI / 3) - Math.PI / 6;
+        const px = snow.x + snow.radius * Math.cos(angle);
+        const py = snow.y + snow.radius * Math.sin(angle);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // 绘制丝带
+    function drawRibbon(ribbon) {
+      ctx.save();
+      ctx.translate(ribbon.x, ribbon.y);
+      ctx.rotate(ribbon.angle);
+      ctx.globalAlpha = ribbon.alpha;
+      ctx.strokeStyle = ribbon.color;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(ribbon.length * 0.3, -5, ribbon.length * 0.6, 3);
+      ctx.quadraticCurveTo(ribbon.length * 0.8, -2, ribbon.length, 0);
+      ctx.stroke();
+      ctx.restore();
+      ribbon.angle += ribbon.swingSpeed * ribbon.swingDirection;
+      if (Math.abs(ribbon.angle) > Math.PI / 4) ribbon.swingDirection *= -1;
+    }
+
+    // 绘制彩球
+    function drawBauble(bauble) {
+      bauble.alpha += bauble.alphaSpeed;
+      if (bauble.alpha < bauble.alphaMin || bauble.alpha > bauble.alphaMax) bauble.alphaSpeed *= -1;
+      bauble.rotate += bauble.rotateSpeed;
+
+      ctx.save();
+      ctx.translate(bauble.x, bauble.y);
+      ctx.rotate(bauble.rotate);
+      ctx.globalAlpha = bauble.alpha;
+      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, bauble.size);
+      gradient.addColorStop(0, lightenColor(bauble.color, 30));
+      gradient.addColorStop(0.8, bauble.color);
+      gradient.addColorStop(1, darkenColor(bauble.color, 20));
+      ctx.shadowColor = lightenColor(bauble.color, 50);
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = gradient;
+      ctx.beginPath(); ctx.arc(0, 0, bauble.size, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.beginPath(); ctx.arc(bauble.highlightX * bauble.size, -bauble.highlightY * bauble.size, bauble.highlightSize * bauble.size, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+
+    // 绘制星星挂饰
+    function drawStarOrnament(star) {
+      star.alpha += star.alphaSpeed;
+      if (star.alpha < star.alphaMin || star.alpha > star.alphaMax) star.alphaSpeed *= -1;
+      star.rotate += star.rotateSpeed;
+      ctx.save();
+      ctx.translate(star.x, star.y);
+      ctx.rotate(star.rotate);
+      drawFivePointedStar(ctx, 0, 0, star.size, star.color, star.alpha);
+      ctx.restore();
+    }
+
+    // 绘制螺旋灯带
+    function drawFairyLights() {
+      ctx.strokeStyle = "rgba(255,210,0,1)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      fairyLights.forEach((light, idx) => idx === 0 ? ctx.moveTo(light.x, light.y) : ctx.lineTo(light.x, light.y));
+      ctx.stroke();
+      fairyLights.forEach(light => {
+        light.time += light.flashSpeed;
+        light.alpha += light.alphaSpeed;
+        if (light.alpha < 0.5 || light.alpha > 1) light.alphaSpeed *= -1;
+        const alpha = light.alpha * (0.4 + 0.6 * Math.sin(light.time * 3));
+        const flashSize = light.size + Math.sin(light.time * 4) * 1.5;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = light.color;
+        ctx.beginPath(); ctx.arc(light.x, light.y, flashSize, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    // 绘制松针
+    function drawPineNeedle(needle) {
+      ctx.save();
+      ctx.translate(needle.x, needle.y);
+      ctx.rotate(needle.angle);
+      ctx.strokeStyle = needle.color;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(needle.length, 0); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 绘制3D礼物盒
+    function draw3DGift(gift) {
+      ctx.save();
+      const {x, y, width, height, depth, color, ribbonColor} = gift;
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, width, height);
+      ctx.shadowColor = "rgba(0,0,0,0.3)";
+      ctx.shadowBlur = 5;
+      ctx.fillStyle = darkenColor(color, 20);
+      ctx.beginPath();
+      ctx.moveTo(x + width, y);
+      ctx.lineTo(x + width + depth, y - depth);
+      ctx.lineTo(x + width + depth, y + height - depth);
+      ctx.lineTo(x + width, y + height);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = lightenColor(color, 10);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + width, y);
+      ctx.lineTo(x + width + depth, y - depth);
+      ctx.lineTo(x + depth, y - depth);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = ribbonColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, y + height/2); ctx.lineTo(x + width, y + height/2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + width/2, y); ctx.lineTo(x + width/2, y + height); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + width, y + height/2); ctx.lineTo(x + width + depth, y + height/2 - depth); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + width/2, y); ctx.lineTo(x + width/2 + depth/2, y - depth/2); ctx.stroke();
+      const bowX = x + width/2, bowY = y - depth/2 - 3;
+      ctx.fillStyle = ribbonColor;
+      ctx.fillRect(bowX - 2, bowY - 1, 4, 4);
+      ctx.beginPath(); ctx.ellipse(bowX - 6, bowY - 3, 5, 3, Math.PI / 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(bowX + 6, bowY - 3, 5, 3, -Math.PI / 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = lightenColor(ribbonColor, 20);
+      ctx.beginPath(); ctx.ellipse(bowX - 6, bowY - 3, 3, 2, Math.PI / 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(bowX + 6, bowY - 3, 3, 2, -Math.PI / 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = ribbonColor;
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(bowX - 1, bowY + 1); ctx.quadraticCurveTo(bowX - 10, bowY + 8, bowX - 12, bowY + 15); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bowX + 1, bowY + 1); ctx.quadraticCurveTo(bowX + 10, bowY + 8, bowX + 12, bowY + 15); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bowX, bowY - 2); ctx.quadraticCurveTo(bowX, bowY - 8, bowX + 2, bowY - 10); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 绘制祝福文字
+    function drawGreetingText() {
+      ctx.font = 'bold 32px Arial, sans-serif';
+      ctx.fillStyle = '#ffcc00';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.shadowColor = 'rgba(255, 204, 0, 0.8)';
+      ctx.shadowBlur = 10;
+      ctx.fillText('Merry Christmas', centerX, titleY);
+      ctx.font = '16px "Microsoft JhengHei", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'top';
+      ctx.shadowBlur = 5;
+      ctx.fillText(`${userName}，祝您聖誕快樂、身體健康！`, centerX, titleY + 10);
+      ctx.shadowBlur = 0;
+    }
+
+    // 绘制圣诞树
+    function drawTree() {
+      const levels = [
+        {w: canvas.width * 0.3, h: canvas.height * 0.11, y: canvas.height * 0.39},
+        {w: canvas.width * 0.375, h: canvas.height * 0.12, y: canvas.height * 0.49},
+        {w: canvas.width * 0.45, h: canvas.height * 0.12, y: canvas.height * 0.59},
+        {w: canvas.width * 0.525, h: canvas.height * 0.11, y: canvas.height * 0.69},
+        {w: canvas.width * 0.6, h: canvas.height * 0.1, y: canvas.height * 0.78}
+      ];
+
+      // 1. 绘制树冠
+      levels.forEach(level => {
+        ctx.fillStyle = '#006400';
+        ctx.beginPath();
+        ctx.moveTo(centerX - level.w / 2, level.y);
+        ctx.lineTo(centerX, level.y - level.h);
+        ctx.lineTo(centerX + level.w / 2, level.y);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // 2. 绘制松针
+      pineNeedles.forEach(needle => drawPineNeedle(needle));
+
+      // 3. 绘制铃铛
+      bells.forEach(bell => drawBell(bell));
+
+      // 4. 绘制小礼物盒
+      levels.forEach((level, levelIdx) => {
+        const giftsPerLevel = giftStates[levelIdx];
+        giftsPerLevel.forEach((gift, idx) => {
+          const angle = (idx / giftsPerLevel.length) * Math.PI * 2;
+          const radius = level.w / 2 * 0.7;
+          const giftX = centerX + Math.cos(angle) * radius;
+          const giftY = level.y - level.h / 2;
+          drawGift(giftX, giftY, gift);
+        });
+      });
+
+      // 5. 绘制树干
+      ctx.fillStyle = '#8B4513';
+      ctx.fillRect(centerX - 20, canvas.height * 0.82, 40, 80);
+
+      // 6. 绘制装饰（彩球、星星、灯带、丝带）
+      baubles.forEach(bauble => drawBauble(bauble));
+      starOrnaments.forEach(star => drawStarOrnament(star));
+      drawFairyLights();
+      ribbons.forEach(ribbon => drawRibbon(ribbon));
+
+      // 7. 绘制树顶星星
+      treeTopStarAlpha += treeTopStarAlphaSpeed;
+      if (treeTopStarAlpha < 0.1 || treeTopStarAlpha > 1) treeTopStarAlphaSpeed *= -1;
+      ctx.shadowColor = 'rgba(255, 204, 0, 0.8)';
+      ctx.shadowBlur = 15;
+      drawFivePointedStar(ctx, centerX, treeTopY, 30, "#ffcc00", treeTopStarAlpha);
+      ctx.shadowBlur = 0;
+
+      // 8. 绘制祝福文字
+      drawGreetingText();
+
+      // 9. 绘制3D礼物盒
+      underTreeGifts.sort((a, b) => a.layer - b.layer);
+      underTreeGifts.forEach(gift => draw3DGift(gift));
+    }
+    // ==================== 小天使整體動畫代碼開始 ====================
+   // 新小天使绘制相关函数（从您提供的代码中整合）
+    function scalePos(val) { return val * newAngelConfig.scale; }
+    
+    function getHairColor() {
+      const colors = ['#5D4037', '#795548', '#8D6E63', '#A1887F', '#BCAAA4', '#805B4B', '#6D4C41', '#4E342E'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // 绘制天使整体
+    function drawAngelWhole(commonTime) {
+      // 1. 最底层：倒立三角形 - 上下摆动
+      drawSawtoothTriangle(commonTime);
+      // 2. 中间层：翅膀
+      drawWings();
+      // 3. 上层：天使主体
+      drawHalo(commonTime); // 光环明暗变化
+      drawRobe();
+      drawFace();
+      drawFacialFeatures(commonTime); // 眼睛缩放
+      drawHarp(commonTime);
+      drawFistsAndHarp(commonTime); // 双手左右摆动
+      drawFeet(); // 双脚左右摆动
+      drawHair();
+    }
+
+    // 倒立三角形上下摆动
+    function drawSawtoothTriangle(time) {
+      ctx.save();
+      const wingHeight = scalePos(180) * 0.6;
+      const maxWingWidth = wingHeight * 2.0;
+      const triangleTopWidth = maxWingWidth * 2.0;
+      const triangleHeight = triangleTopWidth * 0.2;
+      // 三角形上下摆动偏移量（振幅 10px，缓慢摆动）
+      const swingOffset = Math.sin(time * 2) * scalePos(10);
+
+      const topLeftX = newAngelConfig.baseX - triangleTopWidth / 2;
+      const topRightX = newAngelConfig.baseX + triangleTopWidth / 2;
+      // 基准Y轴叠加摆动偏移
+      const topY = newAngelConfig.baseY + scalePos(60) + swingOffset;
+      const bottomX = newAngelConfig.baseX;
+      const bottomY = topY + triangleHeight;
+
+      ctx.beginPath();
+      ctx.moveTo(topLeftX, topY);
+
+      // 上底锯齿
+      const topToothCount = 8;
+      const topToothStep = (topRightX - topLeftX) / topToothCount;
+      for (let i = 1; i < topToothCount; i++) {
+        const x = topLeftX + i * topToothStep;
+        const y = topY - scalePos(8);
+        ctx.lineTo(x, y);
+        ctx.lineTo(topLeftX + (i + 0.5) * topToothStep, topY);
+      }
+      ctx.lineTo(topRightX, topY);
+
+      // 右腰锯齿（加大效果）
+      const rightToothCount = 10;
+      const rightToothStepX = (bottomX - topRightX) / rightToothCount;
+      const rightToothStepY = (bottomY - topY) / rightToothCount;
+      for (let i = 1; i < rightToothCount; i++) {
+        const x = topRightX + i * rightToothStepX + scalePos(10 + Math.sin(i) * 3);
+        const y = topY + i * rightToothStepY;
+        ctx.lineTo(x, y);
+        const peakX = topRightX + (i + 0.5) * rightToothStepX;
+        const peakY = topY + (i + 0.5) * rightToothStepY - scalePos(3);
+        ctx.lineTo(peakX, peakY);
+      }
+      ctx.lineTo(bottomX, bottomY);
+
+      // 左腰锯齿（对应加大效果）
+      const leftToothCount = 10;
+      const leftToothStepX = (topLeftX - bottomX) / leftToothCount;
+      const leftToothStepY = (bottomY - topY) / leftToothCount;
+      for (let i = 1; i < leftToothCount; i++) {
+        const x = bottomX + i * leftToothStepX - scalePos(10 + Math.sin(i) * 3);
+        const y = bottomY - i * leftToothStepY;
+        ctx.lineTo(x, y);
+        const peakX = bottomX + (i + 0.5) * leftToothStepX;
+        const peakY = bottomY - (i + 0.5) * leftToothStepY - scalePos(3);
+        ctx.lineTo(peakX, peakY);
+      }
+      ctx.closePath();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = scalePos(1);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // 光环明暗变化
+    function drawHalo(time) {
+      ctx.save();
+      const haloX = newAngelConfig.baseX;
+      const haloY = newAngelConfig.baseY + scalePos(-140);
+      // 明暗变化：利用余弦函数实现 0.5~1 之间的透明度循环
+      const haloAlpha = (Math.cos(time * 3) + 1) / 4 + 0.5;
+      ctx.globalAlpha = haloAlpha;
+
+      ctx.beginPath();
+      ctx.ellipse(haloX, haloY, scalePos(60), scalePos(20), 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#FFD700';
+      ctx.lineWidth = scalePos(8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(haloX, haloY, scalePos(55), scalePos(17), 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = scalePos(5);
+      ctx.stroke();
+      ctx.fillStyle = '#FFF8DC';
+      ctx.beginPath();
+      ctx.arc(haloX - scalePos(20), haloY - scalePos(5), scalePos(4), 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    // 头发绘制
+    function drawLeftHairGroup(groupIndex) {
+      const leftHairBaseOffsetX = scalePos(11);
+      const layerAdditionalOffsetX = scalePos(8);
+      const innerLayerOffsetY = scalePos(-1);
+      const groupOffsetY = scalePos(-10);
+      const groupYOffset = groupIndex * groupOffsetY;
+      for (let innerIndex = 0; innerIndex < 4; innerIndex++) {
+        const totalOffsetX = leftHairBaseOffsetX + innerIndex * layerAdditionalOffsetX;
+        const totalOffsetY = groupYOffset + innerIndex * innerLayerOffsetY;
+        drawHairLayer(true, 500, totalOffsetX, totalOffsetY);
+      }
+    }
+
+    function drawRightHairGroup(isCopyToLeft, groupIndex) {
+      const groupOffsetY = scalePos(-10);
+      const rightToLeftOffsetX = scalePos(-20);
+      const rightToLeftGroupOffsetY = scalePos(5);
+      const rightHairOffsetY = scalePos(-3);
+      const xOffset = isCopyToLeft ? rightToLeftOffsetX : 0;
+      const yOffset = groupIndex * groupOffsetY + rightToLeftGroupOffsetY;
+      for (let innerIndex = 0; innerIndex < 2; innerIndex++) {
+        const totalOffsetY = yOffset + innerIndex * rightHairOffsetY;
+        drawHairLayer(false, 400, xOffset, totalOffsetY);
+      }
+    }
+
+    function drawHairLayer(isLeft, hairCount, totalOffsetX, totalOffsetY) {
+      ctx.save();
+      ctx.beginPath();
+      if (isLeft) {
+        const x1 = newAngelConfig.baseX + scalePos(-80) + totalOffsetX;
+        const y1 = newAngelConfig.baseY + scalePos(-30) + totalOffsetY;
+        const x2 = newAngelConfig.baseX + scalePos(-130) + totalOffsetX;
+        const y2 = newAngelConfig.baseY + scalePos(20) + totalOffsetY;
+        const x3 = newAngelConfig.baseX + scalePos(-70) + totalOffsetX;
+        const y3 = newAngelConfig.baseY + scalePos(-20) + totalOffsetY;
+        const x4 = newAngelConfig.baseX + scalePos(-50) + totalOffsetX;
+        const y4 = newAngelConfig.baseY + scalePos(-50) + totalOffsetY;
+        const x5 = newAngelConfig.baseX + scalePos(-20) + totalOffsetX;
+        const y5 = newAngelConfig.baseY + scalePos(-40) + totalOffsetY;
+        const x6 = newAngelConfig.baseX + scalePos(-10) + totalOffsetX;
+        const y6 = newAngelConfig.baseY + scalePos(-30) + totalOffsetY;
+
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(x2, y2, x3, y3);
+        ctx.quadraticCurveTo(x4, y4, x5, y5);
+        ctx.quadraticCurveTo(x6, y6, x1, y1);
+      } else {
+        const x1 = newAngelConfig.baseX + scalePos(80) + totalOffsetX;
+        const y1 = newAngelConfig.baseY + scalePos(-60) + totalOffsetY;
+        const x2 = newAngelConfig.baseX + scalePos(130) + totalOffsetX;
+        const y2 = newAngelConfig.baseY + scalePos(20) + totalOffsetY;
+        const x3 = newAngelConfig.baseX + scalePos(70) + totalOffsetX;
+        const y3 = newAngelConfig.baseY + scalePos(-40) + totalOffsetY;
+        const x4 = newAngelConfig.baseX + scalePos(50) + totalOffsetX;
+        const y4 = newAngelConfig.baseY + scalePos(-90) + totalOffsetY;
+        const x5 = newAngelConfig.baseX + scalePos(20) + totalOffsetX;
+        const y5 = newAngelConfig.baseY + scalePos(-70) + totalOffsetY;
+        const x6 = newAngelConfig.baseX + scalePos(10) + totalOffsetX;
+        const y6 = newAngelConfig.baseY + scalePos(-30) + totalOffsetY;
+
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(x2, y2, x3, y3);
+        ctx.quadraticCurveTo(x4, y4, x5, y5);
+        ctx.quadraticCurveTo(x6, y6, x1, y1);
+      }
+      ctx.clip();
+
+      for (let i = 0; i < hairCount; i++) {
+        ctx.beginPath();
+        let startX, startY, endX, endY;
+        if (isLeft) {
+          startX = newAngelConfig.baseX + scalePos(Math.random() * -110 - 20) + totalOffsetX;
+          startY = newAngelConfig.baseY + scalePos(Math.random() * 60 - 30) + totalOffsetY;
+          endX = newAngelConfig.baseX + scalePos(Math.random() * -110) + totalOffsetX;
+          endY = newAngelConfig.baseY + scalePos(Math.random() * -30 - 20) + totalOffsetY;
+        } else {
+          startX = newAngelConfig.baseX + scalePos(Math.random() * 110 + 20) + totalOffsetX;
+          startY = newAngelConfig.baseY + scalePos(Math.random() * -60 - 40) + totalOffsetY;
+          endX = newAngelConfig.baseX + scalePos(Math.random() * 110) + totalOffsetX;
+          endY = newAngelConfig.baseY + scalePos(Math.random() * -60 - 30) + totalOffsetY;
+        }
+        ctx.moveTo(startX, startY);
+        ctx.quadraticCurveTo((startX + endX) / 2 + Math.random() * 20 - 10, (startY + endY) / 2 + Math.random() * 20 - 10, endX, endY);
+        ctx.strokeStyle = getHairColor();
+        ctx.lineWidth = scalePos(Math.random() * 1.5 + 1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawHair() {
+      for (let i = 0; i < 5; i++) drawLeftHairGroup(i);
+      for (let i = 0; i < 5; i++) drawRightHairGroup(true, i);
+      drawRightHairGroup(false, 0);
+    }
+
+    // 脸部绘制
+    function drawFace() {
+      ctx.save();
+      const size = scalePos(120);
+      // 使用圆角矩形绘制脸部
+      ctx.beginPath();
+      ctx.roundRect(newAngelConfig.baseX - size/2, newAngelConfig.baseY - size/2, size, size, scalePos(50));
+      ctx.strokeStyle = '#FFCDD2';
+      ctx.lineWidth = scalePos(4);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 224, 229, 1)';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 179, 186, 1)';
+      ctx.beginPath();
+      ctx.arc(newAngelConfig.baseX - scalePos(40), newAngelConfig.baseY + scalePos(20), scalePos(18), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(newAngelConfig.baseX + scalePos(40), newAngelConfig.baseY + scalePos(20), scalePos(18), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 眼睛缩放
+    function drawFacialFeatures(time) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(newAngelConfig.baseX + scalePos(25), newAngelConfig.baseY - scalePos(30));
+      ctx.quadraticCurveTo(newAngelConfig.baseX + scalePos(35), newAngelConfig.baseY - scalePos(38), newAngelConfig.baseX + scalePos(45), newAngelConfig.baseY - scalePos(30));
+      ctx.strokeStyle = '#4E342E';
+      ctx.lineWidth = scalePos(4);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(newAngelConfig.baseX - scalePos(45), newAngelConfig.baseY - scalePos(30));
+      ctx.quadraticCurveTo(newAngelConfig.baseX - scalePos(35), newAngelConfig.baseY - scalePos(38), newAngelConfig.baseX - scalePos(25), newAngelConfig.baseY - scalePos(30));
+      ctx.strokeStyle = '#4E342E';
+      ctx.lineWidth = scalePos(4);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(newAngelConfig.baseX + scalePos(35), newAngelConfig.baseY - scalePos(32));
+      ctx.quadraticCurveTo(newAngelConfig.baseX + scalePos(50), newAngelConfig.baseY - scalePos(35), newAngelConfig.baseX + scalePos(65), newAngelConfig.baseY - scalePos(32));
+      ctx.strokeStyle = '#4E342E';
+      ctx.lineWidth = scalePos(2.5);
+      ctx.stroke();
+
+      // 眼睛缩放：利用余弦函数实现 0.5~1 倍的缩放循环（慢慢变小再恢复）
+      const eyeScale = (Math.cos(time * 2) + 1) / 4 + 0.75;
+      const eyeWidth = scalePos(22) * eyeScale;
+      const eyeHeight = scalePos(28) * eyeScale;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX - scalePos(35), newAngelConfig.baseY - scalePos(2), eyeWidth, eyeHeight, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX + scalePos(35), newAngelConfig.baseY - scalePos(10), eyeWidth, eyeHeight, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#212121';
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX - scalePos(35), newAngelConfig.baseY - scalePos(2), scalePos(14) * eyeScale, scalePos(18) * eyeScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX + scalePos(35), newAngelConfig.baseY - scalePos(10), scalePos(14) * eyeScale, scalePos(18) * eyeScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX - scalePos(35) - scalePos(6), newAngelConfig.baseY - scalePos(2) - scalePos(8), scalePos(6) * eyeScale, scalePos(8) * eyeScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(newAngelConfig.baseX + scalePos(35) - scalePos(6), newAngelConfig.baseY - scalePos(10) - scalePos(8), scalePos(6) * eyeScale, scalePos(8) * eyeScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#212121';
+      ctx.beginPath();
+      ctx.arc(newAngelConfig.baseX, newAngelConfig.baseY + scalePos(25), scalePos(4), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(newAngelConfig.baseX, newAngelConfig.baseY + scalePos(30), scalePos(16.5), 0.25 * Math.PI, 0.75 * Math.PI);
+      ctx.strokeStyle = '#757575';
+      ctx.lineWidth = scalePos(2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 白袍
+    function drawRobe() {
+      ctx.save();
+      const widthRatio = 0.8;
+      const topWidth = scalePos(60) * 0.8 * widthRatio;
+      const bottomWidth = scalePos(180) * 0.8 * widthRatio;
+      const topY = newAngelConfig.baseY + scalePos(20);
+      const bottomY = newAngelConfig.baseY + scalePos(192);
+      ctx.beginPath();
+      ctx.moveTo(newAngelConfig.baseX - topWidth/2, topY);
+      ctx.quadraticCurveTo(
+        newAngelConfig.baseX - bottomWidth/2 - scalePos(24), (topY + bottomY)/2,
+        newAngelConfig.baseX - bottomWidth/2, bottomY
+      );
+      ctx.lineTo(newAngelConfig.baseX + bottomWidth/2, bottomY);
+      ctx.quadraticCurveTo(
+        newAngelConfig.baseX + bottomWidth/2 + scalePos(24), (topY + bottomY)/2,
+        newAngelConfig.baseX + topWidth/2, topY
+      );
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = scalePos(2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 竖琴
+    function drawHarp(time) {
+      ctx.save();
+      // 右移偏移量：振幅 30px，余弦循环实现右移再复位
+      const handYOffset = scalePos(60);
+      const moveOffset = Math.cos(time) * scalePos(30);
+      const harpCenterY = newAngelConfig.baseY + scalePos(52.5) + handYOffset;
+      const harpX = newAngelConfig.baseX - scalePos(25) + moveOffset;
+      const height = scalePos(120);
+      const topWidth = scalePos(10) * 2.25;
+      const middleWidth = scalePos(45) * 2.25;
+      const bottomWidth = scalePos(20) * 2.25;
+      ctx.beginPath();
+      ctx.moveTo(harpX - topWidth/2, harpCenterY - height/2);
+      ctx.bezierCurveTo(
+        harpX - middleWidth/2 - scalePos(15), harpCenterY - height/4,
+        harpX - middleWidth/2 - scalePos(20), harpCenterY + height/4,
+        harpX - bottomWidth/2, harpCenterY + height/2
+      );
+      ctx.bezierCurveTo(
+        harpX + middleWidth/2 + scalePos(10), harpCenterY + height/4,
+        harpX + middleWidth/2 + scalePos(5), harpCenterY - height/4,
+        harpX + topWidth/2, harpCenterY - height/2
+      );
+      ctx.closePath();
+      const frameGrad = ctx.createLinearGradient(harpX - middleWidth/2, harpCenterY, harpX + middleWidth/2, harpCenterY);
+      frameGrad.addColorStop(0, '#FFC107');
+      frameGrad.addColorStop(0.5, '#FFD700');
+      frameGrad.addColorStop(1, '#FFA500');
+      ctx.fillStyle = frameGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#FF8C00';
+      ctx.lineWidth = scalePos(2.5);
+      ctx.stroke();
+
+      // 17条琴弦
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = scalePos(0.7);
+      const stringCount = 17;
+      for (let i = 0; i < stringCount; i++) {
+        const ratio = i / (stringCount - 1);
+        const x = harpX - topWidth/2 + scalePos(2) + ratio * (topWidth - scalePos(4));
+        ctx.beginPath();
+        ctx.moveTo(x, harpCenterY - height/2 + scalePos(3));
+        ctx.lineTo(x, harpCenterY + height/2 - scalePos(3));
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(harpX, harpCenterY - height/2, scalePos(5), 0, Math.PI * 2);
+      ctx.fillStyle = '#FFD700';
+      ctx.fill();
+      ctx.strokeStyle = '#FF8C00';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 翅膀绘制
+    function drawWings() {
+      ctx.save();
+      const wingHeight = scalePos(180) * 0.6;
+      const wingCenterY = newAngelConfig.baseY + scalePos(80);
+      const wingLayers = [
+        { 
+          width: wingHeight * 2.0,
+          alpha: 0.9, 
+          featherCount: 14,
+          color: 'rgba(255, 255, 255, 0.9)'
+        },
+        { 
+          width: wingHeight * 2.0 * 0.75,
+          alpha: 0.7, 
+          featherCount: 12,
+          color: 'rgba(245, 245, 245, 0.7)'
+        },
+        { 
+          width: wingHeight * 2.0 * 0.55,
+          alpha: 0.5, 
+          featherCount: 10,
+          color: 'rgba(235, 235, 235, 0.5)'
+        }
+      ];
+
+      const commonTime = Date.now() * newAngelConfig.swingSpeed;
+      const leftWingSwingOffset = Math.sin(commonTime + newAngelConfig.wingPhaseOffset) * newAngelConfig.wingSwingAmplitude;
+      const rightWingSwingOffset = Math.sin(commonTime + newAngelConfig.wingPhaseOffset + Math.PI) * newAngelConfig.wingSwingAmplitude;
+
+      // 绘制左侧3个翅膀
+      wingLayers.forEach((layer, index) => {
+        drawSingleWingLayer(
+          'left', 
+          wingCenterY, 
+          wingHeight, 
+          layer.width, 
+          layer.featherCount, 
+          layer.color,
+          index,
+          leftWingSwingOffset
+        );
+      });
+
+      // 绘制右侧3个翅膀
+      wingLayers.forEach((layer, index) => {
+        drawSingleWingLayer(
+          'right', 
+          wingCenterY, 
+          wingHeight, 
+          layer.width, 
+          layer.featherCount, 
+          layer.color,
+          index,
+          rightWingSwingOffset
+        );
+      });
+
+      ctx.restore();
+    }
+
+    // 单个翅膀图层绘制
+    function drawSingleWingLayer(side, centerY, height, width, featherCount, color, layerIndex, swingOffset) {
+      ctx.save();
+      const xOffset = side === 'left' 
+        ? -width/2 - swingOffset 
+        : width/2 + swingOffset;
+      const startY = centerY - height/2;
+      const endY = centerY + height/2;
+      const featherSpacing = height / featherCount;
+
+      ctx.beginPath();
+      ctx.moveTo(newAngelConfig.baseX + xOffset, startY);
+      for (let i = 0; i <= featherCount; i++) {
+        const y = startY + i * featherSpacing;
+        const bump = scalePos(Math.random() * 7 + 8);
+        const x = side === 'left' 
+          ? newAngelConfig.baseX + xOffset - bump 
+          : newAngelConfig.baseX + xOffset + bump;
+        if (i % 2 === 0) {
+          ctx.lineTo(x, y);
+        } else {
+          ctx.quadraticCurveTo(
+            newAngelConfig.baseX + xOffset - (side === 'left' ? scalePos(5) : -scalePos(5)), 
+            y - featherSpacing/2, 
+            x, 
+            y
+          );
+        }
+      }
+      ctx.quadraticCurveTo(
+        newAngelConfig.baseX + (side === 'left' ? -scalePos(15) : scalePos(15)), 
+        centerY, 
+        newAngelConfig.baseX + (side === 'left' ? -scalePos(5) : scalePos(5)), 
+        startY
+      );
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(
+        newAngelConfig.baseX + (side === 'left' ? -width/2 : width/2), 
+        centerY, 
+        newAngelConfig.baseX, 
+        centerY
+      );
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, color.replace('0.9', (layerIndex * 0.2 + 0.3).toFixed(1)));
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = color.replace('0.9', '0.3');
+      ctx.lineWidth = scalePos(1);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // 双手
+    function drawFistsAndHarp(time) {
+      ctx.save();
+      const handYOffset = scalePos(60);
+      const harpCenterY = newAngelConfig.baseY + scalePos(52.5) + handYOffset;
+      const commonTime = Date.now() * newAngelConfig.swingSpeed;
+      const handSwingOffset = Math.sin(commonTime) * newAngelConfig.handSwingAmplitude;
+      // 右移偏移量：和竖琴保持一致
+      const moveOffset = Math.cos(time) * scalePos(30);
+      const leftFistY = harpCenterY + handSwingOffset;
+      const rightFistY = harpCenterY - handSwingOffset;
+
+      const harpX = newAngelConfig.baseX - scalePos(25) + moveOffset;
+      const topWidth = scalePos(10) * 2.25;
+      const leftFistX = harpX - topWidth/2 - scalePos(35);
+      const rightFistX = harpX + topWidth/2 + scalePos(20);
+      
+      drawLeftFist(leftFistX, leftFistY);
+      drawFist(rightFistX, rightFistY);
+      ctx.restore();
+    }
+
+    // 左手专用绘制函数
+    function drawLeftFist(x, y) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 224, 229, 1)';
+      ctx.beginPath();
+      ctx.arc(x, y, scalePos(18), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 179, 186, 1)';
+      ctx.lineWidth = scalePos(2);
+      ctx.stroke();
+      const fingers = [
+        [x + scalePos(8), y - scalePos(10), x + scalePos(15), y - scalePos(18)],
+        [x, y - scalePos(12), x, y - scalePos(20)],
+        [x - scalePos(8), y - scalePos(10), x - scalePos(15), y - scalePos(15)],
+        [x + scalePos(10), y + scalePos(5), x + scalePos(18), y]
+      ];
+      fingers.forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // 右手绘制函数
+    function drawFist(x, y) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 224, 229, 1)';
+      ctx.beginPath();
+      ctx.arc(x, y, scalePos(18), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 179, 186, 1)';
+      ctx.lineWidth = scalePos(2);
+      ctx.stroke();
+      const fingers = [
+        [x - scalePos(8), y - scalePos(10), x - scalePos(15), y - scalePos(18)],
+        [x, y - scalePos(12), x, y - scalePos(20)],
+        [x + scalePos(8), y - scalePos(10), x + scalePos(15), y - scalePos(15)],
+        [x - scalePos(10), y + scalePos(5), x - scalePos(18), y]
+      ];
+      fingers.forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // 脚板
+    function drawFeet() {
+      ctx.save();
+      const leftFootY = newAngelConfig.baseY + scalePos(195);
+      const rightFootY = newAngelConfig.baseY + scalePos(205);
+      const footRightOffset = scalePos(30);
+      const commonTime = Date.now() * newAngelConfig.swingSpeed;
+      const footSwingOffset = Math.sin(commonTime + Math.PI/2) * newAngelConfig.footSwingAmplitude;
+      const leftFootX = newAngelConfig.baseX - scalePos(40) + footRightOffset - footSwingOffset;
+      const rightFootX = newAngelConfig.baseX - scalePos(10) + footRightOffset + footSwingOffset;
+
+      drawFoot(leftFootX, leftFootY);
+      drawFoot(rightFootX, rightFootY);
+      ctx.restore();
+    }
+
+    // 脚绘制函数
+    function drawFoot(x, y) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 224, 229, 1)';
+      ctx.beginPath();
+      ctx.ellipse(x, y, scalePos(20), scalePos(15), 0.2 * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 179, 186, 1)';
+      ctx.lineWidth = scalePos(2);
+      ctx.stroke();
+      const toes = [
+        [x - scalePos(10), y - scalePos(5), x - scalePos(15), y - scalePos(12)],
+        [x - scalePos(5), y - scalePos(8), x - scalePos(5), y - scalePos(15)],
+        [x, y - scalePos(8), x + scalePos(3), y - scalePos(15)],
+        [x + scalePos(5), y - scalePos(6), x + scalePos(10), y - scalePos(12)],
+        [x + scalePos(10), y - scalePos(3), x + scalePos(15), y - scalePos(8)]
+      ];
+      toes.forEach(([x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // 绘制新小天使
+   function drawNewAngel() {
+      ctx.save();
+
+      // 完全重新定義移動軌跡
+      const currentTime = Date.now();
+      const elapsedSeconds = (currentTime % 60000) / 1000; // 以60秒為循環
+
+      // 定義三個階段
+      const DESCENT_TIME = 10; // 下降時間（秒）
+      const PAUSE_TIME = 15;    // 停留時間（秒）
+      const ASCENT_TIME = 30;  // 上升時間（秒）
+      const CYCLE_TIME = DESCENT_TIME + PAUSE_TIME + ASCENT_TIME; // 總循環時間
+
+      // 計算當前循環中的位置
+      const cycleProgress = elapsedSeconds % CYCLE_TIME;
+
+      let verticalPosition;
+
+      // 第一階段：下降
+      if (cycleProgress <= DESCENT_TIME) {
+        const progress = cycleProgress / DESCENT_TIME;
+        // 從-100下降到canvas.height * 0.5（中間位置）
+        verticalPosition = canvas.height * 0.6 - progress * (canvas.height * 0.6 - canvas.height * 0.3);
+      }
+      // 第二階段：停留
+      else if (cycleProgress <= DESCENT_TIME + PAUSE_TIME) {
+        // 保持在中間位置
+        verticalPosition = canvas.height * 0.3;
+      }
+      // 第三階段：上升
+      else {
+        const progress = (cycleProgress - DESCENT_TIME - PAUSE_TIME) / ASCENT_TIME;
+        // 從中間位置上升到canvas.height + 100
+        verticalPosition = canvas.height * 0.3 + progress * (canvas.height * 0.3 - canvas.height * 0.7);
+
+        // 如果超出畫布頂部，重置到底部（但這不會發生，因為我們是上升）
+        if (verticalPosition > canvas.height + 100) {
+          verticalPosition = canvas.height * 0.15;
+        }
+      }
+
+      // 水平輕微晃動（所有階段都有）
+      const horizontalOffset = Math.sin(elapsedSeconds * 0.5) * 20;
+
+      // 直接設置位置
+      newAngelConfig.baseX = canvas.width * 0.15 + horizontalOffset;
+      newAngelConfig.baseY = verticalPosition;
+
+      // 2. 计算旋转角度（速度降至 0.0001）
+      const commonTime = Date.now() * newAngelConfig.swingSpeed;
+      newAngelConfig.rotationAngle = Math.sin(commonTime + newAngelConfig.rotatePhaseOffset) * newAngelConfig.rotateAmplitude;
+
+      // 根据旋转角度计算缩放和透明度（旋转越大，越小越透明）
+     const rotateAbs = Math.abs(newAngelConfig.rotationAngle);
+     const scaleRatio = 1 - (rotateAbs / (Math.PI / 4)); // 旋转到45°时缩放到0
+     const alphaRatio = 1 - (rotateAbs / (Math.PI / 4)); // 旋转到45°时透明度为0
+
+     const centerX = newAngelConfig.baseX / scaleRatio;
+     const centerY = newAngelConfig.baseY / scaleRatio;
+
+     ctx.translate(centerX, centerY);
+     ctx.translate(newAngelConfig.floatX / scaleRatio, newAngelConfig.floatY / scaleRatio);
+     ctx.rotate(newAngelConfig.rotationAngle);
+     ctx.scale(scaleRatio, scaleRatio);
+     ctx.globalAlpha = alphaRatio;
+     ctx.translate(-newAngelConfig.baseX, -newAngelConfig.baseY);
+
+     // 绘制所有元素
+     drawAngelWhole(commonTime);
+     ctx.restore();
+     ctx.globalAlpha = 1;
+    }
+
+    // ==================== 聖誕老人整體動畫代碼開始 ====================
+    const COLORS = {
+      bodyMain: '#E6D2B8',
+      bodyShadow: '#D1B790',
+      bodyLight: '#F0E0D0',
+      antlerDark: '#FFD700',
+      antlerLight: '#FFFF00',
+      nose: '#B35042',
+      eye: '#222222',
+      hoof: '#5A5A5A',
+      earInner: '#C89F7A',
+      rein: '#FFD700'
+    };
+
+    // 动画参数
+    let santaFrame = 0;
+    const BEAD_COLORS = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF'];
+    const GLOBAL_SCALE = 0.12;
+    const FPS = 60;
+    const TOTAL_STAGES = {
+      FLY: 120,         // 飞行放大阶段帧数
+      STAY: 300,        // 停留5秒（60帧/秒 * 5）
+      MOVE_LEFT: 180,   // 向左移出画布帧数（3秒）
+      WAIT: FPS * 60    // 等待1分钟后重复
+    };
+    let currentProgress = 0; // 整体动画进度
+
+    // 椭圆绘制工具
+    function drawEllipse(x, y, rx, ry, rot, color, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 圆弧绘制工具
+    function drawArc(x, y, r, start, end, color, alpha = 1, type = 'fill', lineWidth = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx[type === 'fill' ? 'fillStyle' : 'strokeStyle'] = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.arc(x, y, r, start, end);
+      ctx[type === 'fill' ? 'fill' : 'stroke']();
+      ctx.restore();
+    }
+
+    // 绘制发光效果
+    function drawGlow(x, y, radius, color, alpha) {
+      ctx.save();
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gradient;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 绘制带弧度的发光曲线（缰绳用）
+    function drawGlowCurve(x1, y1, x2, y2, color, lineWidth, glowAlpha) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth + 4;
+      ctx.globalAlpha = glowAlpha;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      const cpX = (x1 + x2) / 2;
+      const cpY = (y1 + y2) / 2 + 20;
+      ctx.quadraticCurveTo(cpX, cpY, x2, y2);
+      ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(cpX, cpY, x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 绘制发光鹿角
+    function drawGlowAntler(x, y, isRight, glowAlpha) {
+      const dir = isRight ? 1 : -1;
+      ctx.save();
+      ctx.strokeStyle = COLORS.antlerLight;
+      ctx.lineWidth = 8;
+      ctx.globalAlpha = glowAlpha;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + dir * 40, y - 60);
+      ctx.moveTo(x + dir * 20, y - 30);
+      ctx.lineTo(x + dir * 50, y - 90);
+      ctx.moveTo(x + dir * 30, y - 45);
+      ctx.lineTo(x + dir * 60, y - 50);
+      ctx.moveTo(x + dir * 35, y - 60);
+      ctx.lineTo(x + dir * 60, y - 110);
+      ctx.moveTo(x + dir * 45, y - 75);
+      ctx.lineTo(x + dir * 70, y - 95);
+      ctx.moveTo(x + dir * 40, y - 48);
+      ctx.lineTo(x + dir * 70, y - 30);
+      ctx.moveTo(x + dir * 50, y - 50);
+      ctx.lineTo(x + dir * 75, y - 60);
+      ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = COLORS.antlerDark;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + dir * 40, y - 60);
+      ctx.moveTo(x + dir * 20, y - 30);
+      ctx.lineTo(x + dir * 50, y - 90);
+      ctx.moveTo(x + dir * 30, y - 45);
+      ctx.lineTo(x + dir * 60, y - 50);
+      ctx.moveTo(x + dir * 35, y - 60);
+      ctx.lineTo(x + dir * 60, y - 110);
+      ctx.moveTo(x + dir * 45, y - 75);
+      ctx.lineTo(x + dir * 70, y - 95);
+      ctx.moveTo(x + dir * 40, y - 48);
+      ctx.lineTo(x + dir * 70, y - 30);
+      ctx.moveTo(x + dir * 50, y - 50);
+      ctx.lineTo(x + dir * 75, y - 60);
+      ctx.stroke();
+      ctx.fillStyle = COLORS.antlerDark;
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 雪鹿绘制（带摆动动画）
+    function drawRealDeer() {
+      const headRot = Math.sin(santaFrame * 0.05) * 0.5;
+      const headYOffset = Math.sin(santaFrame * 0.08) * 25;
+      const buttRot = Math.sin(santaFrame * 0.05 + Math.PI) * 0.03;
+      const legRunOffset = Math.sin(santaFrame * 0.2) * 20;
+      const leftLegOffset = -legRunOffset;
+      const rightLegOffset = legRunOffset;
+
+      // 躯干
+      drawEllipse(350, 350, 150, 60, buttRot, COLORS.bodyMain);
+      drawEllipse(280, 340, 70, 50, 0.1 * Math.PI + buttRot * 0.5, COLORS.bodyLight);
+      drawEllipse(380, 370, 60, 45, buttRot * 0.5, COLORS.bodyShadow);
+      drawEllipse(465, 330, 90, 65, 0.15 * Math.PI + buttRot, COLORS.bodyMain);
+      drawEllipse(475, 340, 80, 55, 0.15 * Math.PI + buttRot, COLORS.bodyShadow);
+
+      // 头部
+      drawEllipse(200, 240 + headYOffset, 60, 45, 0.2 * Math.PI + headRot, COLORS.bodyMain);
+      drawEllipse(150, 240 + headYOffset, 40, 30, 0.2 * Math.PI + headRot, COLORS.bodyLight);
+      // 耳朵
+      drawEllipse(180, 190 + headYOffset, 20, 35, 0.4 * Math.PI + headRot * 0.5, COLORS.bodyMain);
+      drawEllipse(220, 190 + headYOffset, 20, 35, 0.1 * Math.PI + headRot * 0.5, COLORS.bodyMain);
+      drawEllipse(175, 195 + headYOffset, 12, 25, 0.4 * Math.PI + headRot * 0.5, COLORS.earInner);
+      drawEllipse(225, 195 + headYOffset, 12, 25, 0.1 * Math.PI + headRot * 0.5, COLORS.earInner);
+      // 眼睛
+      drawEllipse(180, 230 + headYOffset, 10, 12, 0.2 * Math.PI + headRot, COLORS.eye);
+      drawEllipse(175, 225 + headYOffset, 4, 5, 0.2 * Math.PI + headRot, '#ffffff');
+      // 鼻子
+      drawEllipse(110, 240 + headYOffset, 15, 12, 0.2 * Math.PI + headRot, COLORS.nose);
+      drawEllipse(105, 235 + headYOffset, 5, 6, 0.2 * Math.PI + headRot, '#ffffff');
+      // 嘴线
+      drawArc(125, 250 + headYOffset, 8, 0, Math.PI, COLORS.eye, 1, 'stroke', 3);
+      // 发光鹿角
+      const antlerGlowAlpha = Math.abs(Math.sin(santaFrame * 0.02)) * 0.5 + 0.3;
+      drawGlowAntler(210, 200 + headYOffset, false, antlerGlowAlpha);
+      drawGlowAntler(240, 200 + headYOffset, true, antlerGlowAlpha);
+
+      // 颈部
+      drawEllipse(250, 300 + headYOffset, 70, 55, 0.2 * Math.PI + headRot * 0.5, COLORS.bodyMain);
+      drawEllipse(240, 290 + headYOffset, 60, 45, 0.2 * Math.PI + headRot * 0.5, COLORS.bodyShadow);
+
+      // 腿部
+      drawLeg(290, 410, 0.02 * Math.PI, false, 'front', leftLegOffset);
+      drawLeg(425, 410, 0.08 * Math.PI, false, 'back', leftLegOffset);
+      drawLeg(340, 410, 0.02 * Math.PI, true, 'front', rightLegOffset);
+      drawLeg(475, 410, 0.08 * Math.PI, true, 'back', rightLegOffset);
+
+      // 尾部
+      drawEllipse(510, 330, 25, 18, 0.15 * Math.PI + buttRot, COLORS.bodyMain);
+      drawEllipse(520, 325, 15, 12, 0.15 * Math.PI + buttRot, COLORS.bodyShadow);
+    }
+
+    function drawLeg(x, y, rot, isRight, legType, offset) {
+      const offsetBase = isRight ? 5 : -5;
+      const [thighRx, thighRy, calfRx, calfRy] = legType === 'front' 
+        ? [15, 65, 10, 55]
+        : [20, 60, 16, 50]; 
+
+      const realX = x + offset;
+      drawEllipse(realX + offsetBase, y, thighRx, thighRy, rot, COLORS.bodyMain);
+      drawEllipse(realX + offsetBase, y + thighRy - 20, calfRx, calfRy, rot, COLORS.bodyShadow);
+      const hoofOffset = legType === 'back' ? offsetBase - 8 : offsetBase;
+      drawEllipse(realX + hoofOffset, y + thighRy + calfRy - 20, 14, 10, rot, COLORS.hoof);
+    }
+
+    // 缰绳绘制
+    function drawRein() {
+      const sledScale = 1.8;
+      const sledOffsetX = 200;
+      const sledOffsetY = 50 - 400 - 200;
+      const sledLeftX = 425 * sledScale + sledOffsetX;
+      const sledLeftY = 365 * sledScale + sledOffsetY;
+      const sledRightX = 655 * sledScale + sledOffsetX;
+      const sledRightY = 365 * sledScale + sledOffsetY;
+
+      const reinGlowAlpha = Math.abs(Math.sin(santaFrame * 0.03)) * 0.4 + 0.3;
+      drawGlowCurve(260, 300, sledLeftX, sledLeftY, COLORS.rein, 6, reinGlowAlpha);
+      drawGlowCurve(280, 305, sledRightX, sledRightY, COLORS.rein, 6, reinGlowAlpha);
+
+      const drawBeads = (x1, y1, x2, y2, count) => {
+        const cpX = (x1 + x2) / 2;
+        const cpY = (y1 + y2) / 2 + 20;
+        for (let i = 0; i < count; i++) {
+          const t = i / (count - 1);
+          const tx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * cpX + t * t * x2;
+          const ty = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * cpY + t * t * y2;
+          const beadAlpha = Math.abs(Math.sin(santaFrame * 0.1 + i)) * 0.8 + 0.2;
+          const color = BEAD_COLORS[(i + Math.floor(santaFrame * 0.1)) % BEAD_COLORS.length];
+          drawGlow(tx, ty, 5, color, beadAlpha);
+          drawEllipse(tx, ty, 3, 3, 0, color, beadAlpha);
+        }
+      };
+      drawBeads(260, 300, sledLeftX, sledLeftY, 8);
+      drawBeads(280, 305, sledRightX, sledRightY, 8);
+    }
+
+    // 雪橇绘制
+    function drawSled() {
+      let offsetX = 200;
+      let offsetY = 50 - 400 - 200;
+      let scale = 1.8;
+      const sledRot = Math.sin(santaFrame * 0.08) * 0.04;
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+      ctx.translate(540, 405); 
+      ctx.rotate(sledRot);
+      ctx.translate(-540, -405);
+
+      // 雪橇主体
+      ctx.fillStyle = '#8B4513';
+      ctx.beginPath();
+      ctx.moveTo(430, 385);
+      ctx.lineTo(670, 385);
+      ctx.lineTo(650, 425);
+      ctx.lineTo(450, 425);
+      ctx.closePath();
+      ctx.fill();
+
+      // 木板纹理
+      ctx.strokeStyle = '#654321';
+      ctx.lineWidth = 1;
+      for(let i = 0; i < 8; i++) {
+        let x = 440 + i * 30;
+        ctx.beginPath();
+        ctx.moveTo(x, 385);
+        ctx.lineTo(x - 5, 425);
+        ctx.stroke();
+      }
+
+      // 护栏
+      ctx.fillStyle = '#8B4513';
+      ctx.fillRect(430, 375, 10, 10);
+      ctx.fillRect(660, 375, 10, 10);
+      ctx.fillRect(425, 365, 15, 10);
+      ctx.fillRect(655, 365, 15, 10);
+      ctx.strokeStyle = '#654321';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(430, 375);
+      ctx.lineTo(425, 365);
+      ctx.lineTo(655, 365);
+      ctx.lineTo(660, 375);
+      ctx.stroke();
+
+      // 滑板
+      ctx.fillStyle = '#A0522D';
+      ctx.fillRect(420, 425, 250, 18);
+      ctx.fillRect(420, 380, 250, 8);
+      ctx.strokeStyle = '#654321';
+      ctx.lineWidth = 1;
+      for(let i = 0; i < 10; i++) {
+        let x = 430 + i * 25;
+        ctx.beginPath();
+        ctx.moveTo(x, 425);
+        ctx.lineTo(x, 443);
+        ctx.stroke();
+      }
+
+      // 铃铛
+      ctx.fillStyle = '#FFD700';
+      ctx.beginPath();
+      ctx.arc(435, 370, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(655, 370, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFA500';
+      ctx.beginPath();
+      ctx.arc(435, 372, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(655, 372, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 底板小圆珠
+      for (let i = 0; i < 15; i++) {
+        const x = 420 + i * 18;
+        const y = 434;
+        const beadAlpha = Math.abs(Math.sin(santaFrame * 0.08 + i)) * 0.7 + 0.2;
+        const color = BEAD_COLORS[(i + Math.floor(santaFrame * 0.05)) % BEAD_COLORS.length];
+        drawGlow(x, y, 4, color, beadAlpha);
+        drawEllipse(x, y, 2, 2, 0, color, beadAlpha);
+      }
+
+      ctx.restore();
+    }
+
+    // 礼物绘制
+    function drawGifts() {
+      let offsetX = 200;
+      let offsetY = 80 - 400 - 200;
+      let scale = 1.8;
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+
+      const giftGlowAlpha = Math.abs(Math.sin(santaFrame * 0.04)) * 0.4 + 0.3;
+      // 礼物1
+      drawGlow(500, 360, 30, '#FF0000', giftGlowAlpha);
+      ctx.fillStyle = '#FF0000';
+      ctx.fillRect(480, 340, 40, 40);
+      ctx.fillStyle = '#FFD700';
+      ctx.fillRect(495, 340, 10, 40);
+      ctx.fillRect(480, 355, 40, 10);
+      // 礼物2
+      drawGlow(555, 355, 35, '#00FF00', giftGlowAlpha);
+      ctx.fillStyle = '#008000';
+      ctx.fillRect(530, 330, 50, 50);
+      ctx.fillStyle = '#FFFF00';
+      ctx.fillRect(550, 330, 10, 50);
+      ctx.fillRect(530, 355, 50, 10);
+      // 礼物3
+      drawGlow(607, 362, 28, '#0000FF', giftGlowAlpha);
+      ctx.fillStyle = '#0000FF';
+      ctx.fillRect(590, 345, 35, 35);
+      ctx.fillStyle = '#FF69B4';
+      ctx.fillRect(602, 345, 10, 35);
+      ctx.fillRect(590, 360, 35, 10);
+
+      ctx.restore();
+    }
+
+    // 圣诞老人绘制
+    function drawSanta() {
+      let offsetX = 200;
+      let offsetY = 50 - 400 - 200;
+      let scale = 1.8;
+      const beardRot = Math.sin(santaFrame * 0.09) * 0.05;
+      const santaXOffset = Math.sin(santaFrame * 0.06) * 50;
+
+      ctx.save();
+      ctx.translate(offsetX + santaXOffset, offsetY); 
+      ctx.scale(scale, scale);
+
+      // 身体
+      ctx.fillStyle = '#FF0000';
+      ctx.beginPath();
+      ctx.ellipse(550, 350, 40, 50, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 纹理
+      ctx.strokeStyle = '#CC0000';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(530, 320);
+      ctx.lineTo(530, 380);
+      ctx.moveTo(570, 320);
+      ctx.lineTo(570, 380);
+      ctx.stroke();
+
+      // 毛边
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(510, 320, 80, 8);
+      ctx.fillRect(510, 390, 80, 10);
+
+      // 头部
+      ctx.fillStyle = '#FFFACD';
+      ctx.beginPath();
+      ctx.arc(550, 300, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 帽子发光
+      const hatGlowAlpha = Math.abs(Math.sin(santaFrame * 0.06)) * 0.5 + 0.2;
+      drawGlow(550, 255, 25, '#FF0000', hatGlowAlpha);
+      ctx.fillStyle = '#FF0000';
+      ctx.beginPath();
+      ctx.moveTo(520, 275);
+      ctx.lineTo(550, 250);
+      ctx.lineTo(580, 275);
+      ctx.closePath();
+      ctx.fill();
+      // 帽子毛边
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(515, 275, 70, 8);
+      // 毛球
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(550, 245, 8, 0, Math.PI * 2);
+      ctx.fill();
+      // 头顶亮光
+      drawGlow(550, 245, 12, '#FF0000', hatGlowAlpha);
+
+      // 胡子发光+摆动
+      const beardGlowAlpha = Math.abs(Math.sin(santaFrame * 0.07)) * 0.4 + 0.3;
+      ctx.save();
+      ctx.translate(550, 315);
+      ctx.rotate(beardRot);
+      ctx.translate(-550, -315);
+      drawGlow(550, 330, 30, '#FFFFFF', beardGlowAlpha);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(550, 315, 25, 0, Math.PI);
+      ctx.fill();
+      // 胡须纹理
+      ctx.strokeStyle = '#F5F5F5';
+      ctx.lineWidth = 0.5;
+      for(let i=0; i<10; i++){
+        let angle = Math.PI/10 * i;
+        let x = 550 + 20 * Math.cos(angle);
+        let y = 315 + 10 * Math.sin(angle);
+        ctx.beginPath();
+        ctx.moveTo(550, 315);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 眼睛+眉毛
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(540, 295, 3, 0, Math.PI * 2);
+      ctx.arc(560, 295, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(535, 290);
+      ctx.lineTo(545, 292);
+      ctx.moveTo(555, 292);
+      ctx.lineTo(565, 290);
+      ctx.stroke();
+
+      // 手套
+      ctx.fillStyle = '#FF0000';
+      ctx.fillRect(510, 350, 10, 15);
+      ctx.fillRect(580, 350, 10, 15);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(508, 350, 10, 5);
+      ctx.fillRect(578, 350, 10, 5);
+
+      // 靴子
+      ctx.fillStyle = '#654321';
+      ctx.fillRect(530, 400, 15, 10);
+      ctx.fillRect(555, 400, 15, 10);
+
+      ctx.restore();
+    }
+
+    // 整体绘制入口
+    function drawSantaGroup() {
+      ctx.save();
+
+      // 计算总动画时长
+      const totalCycle = TOTAL_STAGES.FLY + TOTAL_STAGES.STAY + TOTAL_STAGES.MOVE_LEFT + TOTAL_STAGES.WAIT;
+      // 重置进度实现循环
+      if (currentProgress >= totalCycle) currentProgress = 0;
+
+      let translateX = 0;
+      let translateY = 0;
+      let scale = GLOBAL_SCALE;
+
+      if (currentProgress < TOTAL_STAGES.FLY) {
+        // 1. 飞行放大阶段：右上角→画布中心
+        const flyProgress = currentProgress / TOTAL_STAGES.FLY;
+        translateX = canvas.width - flyProgress * (canvas.width - canvas.width/2);
+        translateY = 0 + flyProgress * (canvas.height/2 - 0);
+        scale = (0.3 + flyProgress * 0.7) * GLOBAL_SCALE;
+        ctx.translate(translateX, translateY);
+      } else if (currentProgress < TOTAL_STAGES.FLY + TOTAL_STAGES.STAY) {
+        // 2. 停留阶段：居中显示
+        translateX = canvas.width/2;
+        translateY = canvas.height/2;
+        ctx.translate(translateX, translateY);
+      } else if (currentProgress < TOTAL_STAGES.FLY + TOTAL_STAGES.STAY + TOTAL_STAGES.MOVE_LEFT) {
+        // 3. 向左移出画布阶段
+        const moveProgress = (currentProgress - TOTAL_STAGES.FLY - TOTAL_STAGES.STAY) / TOTAL_STAGES.MOVE_LEFT;
+        // 从中心向左移动至画布外
+        translateX = canvas.width/2 - moveProgress * (canvas.width/2 + 100);
+        translateY = canvas.height/2;
+        ctx.translate(translateX, translateY);
+      } else {
+        // 4. 等待阶段：不绘制内容
+        ctx.restore();
+        return;
+      }
+
+      ctx.scale(scale, scale);
+      ctx.translate(-900 * GLOBAL_SCALE, -400 * GLOBAL_SCALE);
+
+      // 绘制所有元素
+      drawRealDeer();
+      drawSled();
+      drawSanta();
+      drawGifts();
+      drawRein();
+
+      ctx.restore();
+    }
+    // ==================== 聖誕老人整體動畫代碼結束 ====================
+
+    // 动画循环
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // 绘制雪花
+      snowflakes.forEach(snow => {
+        drawHexagonSnow(ctx, snow);
+        snow.y += snow.speedY;
+        snow.x += snow.speedX;
+        if (snow.y > canvas.height) snow.y = -5;
+        if (snow.x < 0 || snow.x > canvas.width) snow.x = Math.random() * canvas.width;
+      });
+      
+      // 绘制圣诞树及所有元素
+      drawTree();
+      // 绘制新小天使
+      drawNewAngel();
+      // 绘制圣诞老人整体动画
+      drawSantaGroup();
+      
+      // 更新动画帧数
+      santaFrame++;
+      currentProgress++;
+      
+      requestAnimationFrame(animate);
+    }
+
+    // 启动初始化
+    initAll();
+  }
+});
+</script>
+</body>
+</html>
